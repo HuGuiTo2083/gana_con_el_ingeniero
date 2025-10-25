@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Admin{% endblock %}
+
+{% block body %}
+<div class="login-page">
+    <div class="login-background">
+        <div class="login-shape shape-1"></div>
+        <div class="login-shape shape-2"></div>
+        <div class="login-shape shape-3"></div>
+    </div>
+
+    <div class="login-container animate-fade-in">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <div class="login-logo-wrapper">
+                        <img src="{{ url_for('static', filename='./images/logo_ing.jpg') }}" alt="Logo" class="login-logo-img">
+                        <div class="login-logo-glow"></div>
+                    </div>
+                </div>
+                <h2>Gana con el Ingeniero</h2>
+                <p>Panel de Administración</p>
+            </div>
+
+            {% if error %}
+            <div class="alert-error animate-shake">
+                <i class="fas fa-exclamation-circle"></i>
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i>
+                        Usuario
+                    </label>
+                    <input type="text" id="username" name="username" required autofocus placeholder="Ingresa tu usuario">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-key"></i>
+                        Contraseña
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="password" name="password" required placeholder="Ingresa tu contraseña">
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="remember">
+                        <span>Recordar sesión</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Iniciar Sesión</span>
+                    <div class="btn-shimmer"></div>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <a href="/" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Volver a la rifa
+                </a>
+            </div>
+
+            <!-- Demo credentials note -->
+            <!-- <div class="demo-note">
+                <i class="fas fa-info-circle"></i>
+                <strong>Demo:</strong> usuario: <code>admin</code> / contraseña: <code>admin123</code>
+            </div> -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function togglePassword() {
+    const passwordInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('eyeIcon');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+    }
+}
+</script>
+{% endblock %}
+

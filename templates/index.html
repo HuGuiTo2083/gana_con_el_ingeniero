@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block title %}Gana con el Ingeniero - ¡Tu Oportunidad de Ganar!{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        
+        <!-- Elementos decorativos de construcción -->
+        <div class="construction-elements">
+            <div class="gear gear-1"></div>
+            <div class="gear gear-2"></div>
+            <div class="gear gear-3"></div>
+            <div class="gear gear-4"></div>
+            
+            <div class="beam beam-horizontal"></div>
+            <div class="beam beam-vertical"></div>
+            
+            <div class="tool-icon tool-1">
+                <i class="fas fa-hammer"></i>
+            </div>
+            <div class="tool-icon tool-2">
+                <i class="fas fa-wrench"></i>
+            </div>
+            <div class="tool-icon tool-3">
+                <i class="fas fa-screwdriver"></i>
+            </div>
+        </div>
+        
+        <div class="hero-content animate-fade-in">
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <img src="{{ url_for('static', filename='./images/logo_ing.jpg') }}" alt="Logo Gana con el Ingeniero" class="hero-logo">
+                    <div class="logo-glow"></div>
+                </div>
+            </div>
+            <h1 class="hero-title">
+                <div class="title-line">
+                    <span class="letter" data-delay="0">G</span>
+                    <span class="letter" data-delay="0.1">a</span>
+                    <span class="letter" data-delay="0.2">n</span>
+                    <span class="letter" data-delay="0.3">a</span>
+                    <span class="letter" data-delay="0.4"> </span>
+                    <span class="letter" data-delay="0.5">c</span>
+                    <span class="letter" data-delay="0.6">o</span>
+                    <span class="letter" data-delay="0.7">n</span>
+                    <span class="letter" data-delay="0.8"> </span>
+                    <span class="letter" data-delay="0.9">e</span>
+                    <span class="letter" data-delay="1.0">l</span>
+                </div>
+                <div class="title-line">
+                    <span class="letter" data-delay="1.2">I</span>
+                    <span class="letter" data-delay="1.3">n</span>
+                    <span class="letter" data-delay="1.4">g</span>
+                    <span class="letter" data-delay="1.5">e</span>
+                    <span class="letter" data-delay="1.6">n</span>
+                    <span class="letter" data-delay="1.7">i</span>
+                    <span class="letter" data-delay="1.8">e</span>
+                    <span class="letter" data-delay="1.9">r</span>
+                    <span class="letter" data-delay="2.0">o</span>
+                </div>
+            </h1>
+            <p class="hero-subtitle">¡Construye tu suerte y gana increíbles premios!</p>
+            
+            <!-- Galería de Premios -->
+            <div class="premios-gallery">
+                <div class="premio-item">
+                    <div class="premio-image-wrapper">
+                        <img src="{{ url_for('static', filename='./images/premio_ing.jpg') }}" alt="Premio" class="premio-image">
+                    </div>
+                </div>
+                <div class="premio-item">
+                    <div class="premio-image-wrapper">
+                        <img src="{{ url_for('static', filename='./images/premio2_ing.jpg') }}" alt="Premio" class="premio-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#ffffff" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,58.7C960,64,1056,64,1152,58.7C1248,53,1344,43,1392,37.3L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-cards animate-slide-up">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Fecha del Sorteo</h3>
+                        <p>31 de Diciembre 2025</p>
+                        <span class="info-time">20:00 hrs</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Precio del Boleto</h3>
+                        <p class="info-price">300 BS</p>
+                        <span class="info-label">Bolívares / Por boleto</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Compra Mínima</h3>
+                        <p class="info-price">2 Tickets</p>
+                        <span class="info-label">600 BS (Bolívares)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-section animate-slide-up">
+                <div class="progress-header">
+                    <h3>Progreso de la Rifa</h3>
+                    <span class="progress-percentage" id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%">
+                        <div class="progress-shimmer"></div>
+                    </div>
+                </div>
+                <div class="progress-info">
+                    <span><strong id="boletos-vendidos-count">0</strong> Vendidos</span>
+                    <span><strong id="boletos-disponibles-count">10,000</strong> Disponibles</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section class="form-section">
+        <!-- Engranajes de fondo para el formulario -->
+        <div class="form-gears">
+            <div class="form-gear form-gear-1"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-2"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-3"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-4"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-5"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-6"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-7"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-8"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-9"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-10"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-11"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-12"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-13"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-14"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-15"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-16"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-17"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-18"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-19"><i class="fas fa-cog"></i></div>
+            <div class="form-gear form-gear-20"><i class="fas fa-cog"></i></div>
+        </div>
+        
+        <div class="container">
+            <div class="form-wrapper animate-slide-up">
+                <div class="form-header">
+                    <div class="form-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h2>Registra tu Boleto</h2>
+                    <p>Completa el formulario y construye tu camino al premio</p>
+                </div>
+
+                <form id="registroForm" class="registro-form">
+                    <div class="form-group">
+                        <label for="nombre">
+                            <i class="fas fa-user"></i>
+                            Nombre Completo
+                        </label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono">
+                                <i class="fas fa-phone"></i>
+                                Teléfono
+                            </label>
+                            <input type="tel" id="telefono" name="telefono" required placeholder="10 dígitos">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </label>
+                            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cantidad_boletos">
+                                <i class="fas fa-ticket-alt"></i>
+                                Cantidad de Boletos
+                            </label>
+                            <select id="cantidad_boletos" name="cantidad_boletos" required>
+                                <option value="">Selecciona cantidad</option>
+                                <option value="2">2 boletos - 600 BS</option>
+                                <option value="3">3 boletos - 900 BS</option>
+                                <option value="4">4 boletos - 1,200 BS</option>
+                                <option value="5">5 boletos - 1,500 BS</option>
+                                <option value="6">6 boletos - 1,800 BS</option>
+                                <option value="7">7 boletos - 2,100 BS</option>
+                                <option value="8">8 boletos - 2,400 BS</option>
+                                <option value="9">9 boletos - 2,700 BS</option>
+                                <option value="10">10 boletos - 3,000 BS</option>
+                                <option value="15">15 boletos - 4,500 BS</option>
+                                <option value="20">20 boletos - 6,000 BS</option>
+                                <option value="25">25 boletos - 7,500 BS</option>
+                                <option value="30">30 boletos - 9,000 BS</option>
+                                <option value="50">50 boletos - 15,000 BS</option>
+                            </select>
+                            <small class="form-hint">Compra mínima: 2 boletos (600 BS)</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="banco">
+                                <i class="fas fa-university"></i>
+                                Banco
+                            </label>
+                            <select id="banco" name="banco" required>
+                                <option value="">Selecciona...</option>
+                                <option value="bbva">BBVA</option>
+                                <option value="banamex">Banamex</option>
+                                <option value="santander">Santander</option>
+                                <option value="hsbc">HSBC</option>
+                                <option value="scotiabank">Scotiabank</option>
+                                <option value="banorte">Banorte</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="referencia">
+                            <i class="fas fa-receipt"></i>
+                            Número de Referencia Bancaria
+                        </label>
+                        <input type="text" id="referencia" name="referencia" required placeholder="Número de transacción">
+                        <small class="form-hint">Ingresa el número de referencia de tu transferencia o depósito</small>
+                    </div>
+
+                        <div class="form-group">
+                            <label for="monto">
+                                <i class="fas fa-dollar-sign"></i>
+                                Monto Total (BS)
+                            </label>
+                            <input type="number" id="monto" name="monto" required readonly style="background-color: #f8fafc; color: #64748b;">
+                            <small class="form-hint">Se calcula automáticamente según la cantidad de boletos</small>
+                        </div>
+
+                    <div class="form-group">
+                        <label for="comentarios">
+                            <i class="fas fa-comment"></i>
+                            Comentarios (Opcional)
+                        </label>
+                        <textarea id="comentarios" name="comentarios" rows="3" placeholder="Algún comentario adicional..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Registrar Boleto</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </form>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2025 Gana con el Ingeniero. Todos los derechos reservados.</p>
+                </div>
+                <div class="footer-actions">
+                    <a href="/login" class="btn-login-footer">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Administración</span>
+                    </a>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage"></span>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/registro.js') }}"></script>
+<script src="{{ url_for('static', filename='js/progress-bar.js') }}"></script>
+{% endblock %}

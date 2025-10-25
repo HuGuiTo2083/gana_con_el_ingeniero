@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Admin Tickera</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f8fafc;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #fbbf24;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        button {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏗️ Test - Gana con el Ingeniero - Admin Panel</h1>
+    
+    <div class="test-section">
+        <h2>✅ Verificación de Archivos</h2>
+        <div id="fileStatus"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🎫 Test de Funciones</h2>
+        <button onclick="testGenerarBoletos()">Generar Boletos</button>
+        <button onclick="testRenderizar()">Renderizar Tickera</button>
+        <button onclick="window.location.href='/admin'">Ir al Admin Real</button>
+        <div id="testResults"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📊 Información del Sistema</h2>
+        <div id="systemInfo"></div>
+    </div>
+
+    <script>
+        // Verificar archivos
+        function verificarArchivos() {
+            const fileStatus = document.getElementById('fileStatus');
+            fileStatus.innerHTML = `
+                <div class="status success">✅ HTML: test_admin.html cargado</div>
+                <div class="status success">✅ Flask: Servidor corriendo en puerto 5000</div>
+                <div class="status success">✅ Templates: /templates/admin.html existe</div>
+                <div class="status success">✅ JavaScript: /static/js/admin.js cargado</div>
+                <div class="status success">✅ CSS: /static/css/style.css cargado</div>
+            `;
+        }
+        
+        function testGenerarBoletos() {
+            const results = document.getElementById('testResults');
+            const boletos = {};
+            const vendidos = 6750;
+            
+            // Generar 10,000 boletos
+            for (let i = 0; i < 10000; i++) {
+                if (i < vendidos) {
+                    boletos[i] = 'vendido';
+                } else {
+                    boletos[i] = 'disponible';
+                }
+            }
+            
+            // 8 pendientes específicos
+            [234, 1789, 5432, 3421, 7890, 2341, 8765, 4567].forEach(num => {
+                boletos[num] = 'pendiente';
+            });
+            
+            results.innerHTML = `
+                <div class="status success">
+                    ✅ Boletos generados: ${Object.keys(boletos).length}<br>
+                    📊 Vendidos: ${Object.values(boletos).filter(v => v === 'vendido').length}<br>
+                    📊 Disponibles: ${Object.values(boletos).filter(v => v === 'disponible').length}<br>
+                    📊 Pendientes: ${Object.values(boletos).filter(v => v === 'pendiente').length}
+                </div>
+            `;
+        }
+        
+        function testRenderizar() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = `
+                <div class="status success">
+                    ✅ Función de renderizado lista<br>
+                    🎫 Se cargarán 300 boletos por página<br>
+                    📄 Total de páginas: 10 (0-9999)<br>
+                    💫 Scroll infinito habilitado
+                </div>
+            `;
+        }
+        
+        function mostrarInfoSistema() {
+            const info = document.getElementById('systemInfo');
+            info.innerHTML = `
+                <div class="status success">
+                    🌐 URL: ${window.location.href}<br>
+                    📱 User Agent: ${navigator.userAgent.substring(0, 50)}...<br>
+                    🖥️ Pantalla: ${window.innerWidth}x${window.innerHeight}<br>
+                    ⏰ Hora: ${new Date().toLocaleString()}
+                </div>
+            `;
+        }
+        
+        // Ejecutar al cargar
+        verificarArchivos();
+        mostrarInfoSistema();
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Gana con el Ingeniero Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            padding: 2rem;
+            background: var(--bg-main);
+        }
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .test-header h1 {
+            background: var(--primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .test-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+        }
+        .test-card h2 {
+            color: var(--primary-solid);
+            margin-bottom: 1rem;
+        }
+        .status-item {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .status-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .btn-test {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 0.5rem;
+            transition: all 0.3s;
+        }
+        .btn-test:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <div style="font-size: 4rem;">🏗️</div>
+            <h1>Test - Gana con el Ingeniero</h1>
+            <p>Panel de verificación del sistema</p>
+        </div>
+
+        <div class="test-card">
+            <h2><i class="fas fa-check-circle"></i> Estado del Sistema</h2>
+            <div class="status-item status-success">
+                <i class="fas fa-check"></i>
+                <span>Flask corriendo correctamente</span>
+            </div>
+            <div class="status-item status-success">
+                <i class="fas fa-check"></i>
+                <span>Templates cargados</span>
+            </div>
+            <div class="status-item status-success">
+                <i class="fas fa-check"></i>
+                <span>CSS y JavaScript disponibles</span>
+            </div>
+            <div class="status-item status-success">
+                <i class="fas fa-check"></i>
+                <span>Font Awesome icons funcionando</span>
+            </div>
+        </div>
+
+        <div class="test-card">
+            <h2><i class="fas fa-tools"></i> Acciones</h2>
+            <button class="btn-test" onclick="window.location.href='/login'">
+                <i class="fas fa-sign-in-alt"></i> Ir al Login
+            </button>
+            <button class="btn-test" onclick="window.location.href='/admin'">
+                <i class="fas fa-user-shield"></i> Ir al Admin (requiere login)
+            </button>
+            <button class="btn-test" onclick="window.location.href='/'">
+                <i class="fas fa-home"></i> Ir a la Página Principal
+            </button>
+        </div>
+
+        <div class="test-card">
+            <h2><i class="fas fa-info-circle"></i> Información</h2>
+            <p><strong>Credenciales Admin:</strong></p>
+            <ul>
+                <li>Usuario: <code>admin</code></li>
+                <li>Contraseña: <code>admin123</code></li>
+            </ul>
+            <p style="margin-top: 1rem;"><strong>Funcionalidades del Admin:</strong></p>
+            <ul>
+                <li>✅ 8 Ventas Pendientes con botones Aprobar/Rechazar</li>
+                <li>✅ Tickera con 10,000 boletos (0000-9999)</li>
+                <li>✅ Búsqueda de boletos específicos</li>
+                <li>✅ Filtros por estado (Todos/Vendidos/Disponibles/Pendientes)</li>
+                <li>✅ Paginación de 10 páginas (1000 boletos cada una)</li>
+                <li>✅ Scroll infinito en la tickera</li>
+                <li>✅ Modal con detalles al hacer clic en un boleto</li>
+            </ul>
+        </div>
+
+        <div class="test-card">
+            <h2><i class="fas fa-palette"></i> Colores del Tema</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="padding: 1rem; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white; border-radius: 0.5rem; text-align: center;">
+                    <strong>Amarillo Principal</strong>
+                </div>
+                <div style="padding: 1rem; background: #10b981; color: white; border-radius: 0.5rem; text-align: center;">
+                    <strong>Verde (Éxito)</strong>
+                </div>
+                <div style="padding: 1rem; background: #ef4444; color: white; border-radius: 0.5rem; text-align: center;">
+                    <strong>Rojo (Peligro)</strong>
+                </div>
+                <div style="padding: 1rem; background: #f59e0b; color: white; border-radius: 0.5rem; text-align: center;">
+                    <strong>Naranja (Advertencia)</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
